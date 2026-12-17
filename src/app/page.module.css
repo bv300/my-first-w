@@ -1,0 +1,229 @@
+.wbSection {
+  padding: clamp(3rem, 7vw, 5rem) 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.wbInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 1.5rem);
+}
+
+/* ── Header ── */
+.wbHead {
+  text-align: center;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.wbEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #EEF4FB;
+  border: 1px solid rgba(48, 104, 171, 0.2);
+  color: #3068AB;
+  font-size: clamp(0.58rem, 1.4vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+}
+
+.wbEyebrowDot {
+  width: 5px; height: 5px;
+  background: #3068AB; border-radius: 50%;
+  animation: wbpulse 2s ease-in-out infinite;
+}
+@keyframes wbpulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+.wbHeadTitle {
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 1rem;
+}
+.wbHeadTitle span { color: #005aaa; }
+
+.wbHeadDesc {
+  color: #64748b;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ── 2 rows × 3 columns Grid ── */
+.wbGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;                /* mobile: 2 cols */
+  grid-template-rows: repeat(3, clamp(220px, 55vw, 300px)); /* mobile: 3 rows */
+  gap: 0;
+}
+@media (min-width: 900px) {
+  .wbGrid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, clamp(320px, 32vw, 420px));
+  }
+}
+
+/* ── Each item ── */
+.wbItem {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(200px, 50vw, 300px); /* mobile 2-col height */
+  cursor: pointer;
+  /* anchor reset */
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+@media (min-width: 900px) {
+  .wbItem { min-height: unset; height: 100%; }
+}
+
+/* Image */
+.wbItemImg {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.7s ease;
+}
+.wbItem:hover .wbItemImg { transform: scale(1.06); }
+
+/* Overlay */
+.wbItemOverlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10,20,50,0.05) 0%,
+    rgba(10,20,50,0.25) 45%,
+    rgba(10,20,50,0.82) 80%,
+    rgba(10,20,50,0.96) 100%
+  );
+  transition: background 0.4s ease;
+}
+.wbItem:hover .wbItemOverlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(48,104,171,0.1) 0%,
+    rgba(10,20,50,0.3) 45%,
+    rgba(10,20,50,0.88) 80%,
+    rgba(10,20,50,0.98) 100%
+  );
+}
+
+/* cell border */
+.wbItem::after {
+  content: '';
+  position: absolute; inset: 0;
+  border: 1px solid rgba(255,255,255,0.06);
+  pointer-events: none; z-index: 4;
+}
+
+/* Number badge */
+.wbItemNum {
+  position: absolute;
+  top: clamp(0.9rem, 2.5vw, 1.25rem);
+  left: clamp(0.9rem, 2.5vw, 1.25rem);
+  z-index: 3;
+  background: #3068AB;
+  color: #fff;
+  font-size: clamp(0.55rem, 1.3vw, 0.62rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.28rem 0.65rem;
+  border-radius: 50px;
+}
+
+/* Content block */
+.wbItemBody {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 3;
+  padding: clamp(1.25rem, 3.5vw, 1.75rem) clamp(1.25rem, 3.5vw, 1.75rem) clamp(1.5rem, 4vw, 2rem);
+}
+
+.wbItemCat {
+  font-size: clamp(0.58rem, 1.3vw, 0.65rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7ab3e8;
+  margin-bottom: 0.4rem;
+}
+
+.wbItemTitle {
+  font-size: clamp(1.15rem, 3.2vw, 1.75rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin-bottom: 0;
+  transition: margin-bottom 0.35s ease;
+}
+.wbItem:hover .wbItemTitle { margin-bottom: 0.65rem; }
+
+/* Description — reveals on hover */
+.wbItemDesc {
+  font-size: clamp(0.75rem, 1.8vw, 0.82rem);
+  color: rgba(255,255,255,0.68);
+  line-height: 1.65;
+  max-height: 0; overflow: hidden; opacity: 0;
+  transition: max-height 0.45s ease, opacity 0.35s ease;
+}
+.wbItem:hover .wbItemDesc { max-height: 110px; opacity: 1; }
+
+/* CTA row — reveals on hover */
+.wbItemCta {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 0; max-height: 0; overflow: hidden; opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.3s ease 0.08s, margin-top 0.35s ease;
+}
+.wbItem:hover .wbItemCta { max-height: 48px; opacity: 1; margin-top: 1rem; }
+
+.wbItemCtaLabel {
+  font-size: clamp(0.64rem, 1.5vw, 0.72rem);
+  font-weight: 700; color: #ffffff;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+.wbItemCtaCircle {
+  width: clamp(1.75rem, 4vw, 2.1rem);
+  height: clamp(1.75rem, 4vw, 2.1rem);
+  border-radius: 50%; background: #3068AB;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.25s ease, transform 0.25s ease;
+  flex-shrink: 0;
+}
+.wbItem:hover .wbItemCtaCircle { background: #ffffff; transform: scale(1.1); }
+.wbItem:hover .wbItemCtaCircle svg path { stroke: #3068AB; }
+
+/* ── Footer ── */
+.wbFooter {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  display: flex; justify-content: center;
+}
+
+.wbCta {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: #3068AB; color: #fff;
+  padding: clamp(0.65rem, 2vw, 0.8rem) clamp(1.5rem, 4vw, 2.25rem);
+  border-radius: 0.625rem;
+  font-weight: 700;
+  font-size: clamp(0.82rem, 1.8vw, 0.9rem);
+  text-decoration: none; letter-spacing: 0.02em;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.wbCta:hover {
+  background: #1F4675;
+  box-shadow: 0 10px 28px rgba(48,104,171,0.3);
+  transform: translateY(-2px);
+}

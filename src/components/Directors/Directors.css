@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ═══════════════ SECTION ═══════════════ */
+.dir-section {
+  position: relative;
+  padding: 2.5rem 0 2rem;
+  background: #ffffff;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+}
+@media (min-width: 480px)  { .dir-section { padding: 3.5rem 0 3rem; } }
+@media (min-width: 768px)  { .dir-section { padding: 5rem 0 4rem; } }
+@media (min-width: 1024px) { .dir-section { padding: 7rem 0 6rem; } }
+
+/* Ghost watermark — same as About */
+.dir-section::before {
+  content: 'WARA';
+  position: absolute; bottom: -1.5rem; right: -0.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(5rem, 16vw, 14rem);
+  font-weight: 700; color: rgba(0,90,170,0.04);
+  pointer-events: none; line-height: 1; user-select: none; z-index: 0;
+}
+
+/* ═══════════════ INNER ═══════════════ */
+.dir-inner {
+  max-width: 1180px; margin: 0 auto;
+  padding: 0 1rem; position: relative; z-index: 1; box-sizing: border-box;
+}
+@media (min-width: 480px)  { .dir-inner { padding: 0 1.25rem; } }
+@media (min-width: 768px)  { .dir-inner { padding: 0 1.75rem; } }
+@media (min-width: 1024px) { .dir-inner { padding: 0 2rem; } }
+
+/* ═══════════════ GRID — text left | photos right ═══════════════ */
+.dir-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+@media (min-width: 900px) {
+  .dir-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem;
+    align-items: center;
+  }
+}
+
+/* ═══════════════ LEFT — CONTENT COL ═══════════════ */
+.dir-content-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+@media (min-width: 900px) { .dir-content-col { gap: 1.3rem; } }
+
+/* Eyebrow — matches about-eyebrow */
+.dir-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(0.58rem, 1.4vw, 0.68rem);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--blue, #005aaa);
+}
+.dir-eyebrow-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent, #f0a500);
+  animation: dir-pulse-dot 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes dir-pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.7); opacity: 0.5; }
+}
+
+/* Title — matches about-title */
+.dir-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.55rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.14;
+  color: var(--dark, #0f1f35);
+  margin: 0;
+}
+.dir-title em {
+  font-style: italic;
+  color: var(--blue, #005aaa);
+}
+
+/* Body — matches about-body */
+.dir-body {
+  font-size: clamp(0.82rem, 2vw, 0.97rem);
+  font-weight: 300;
+  line-height: 1.82;
+  color: var(--muted, #64748b);
+  margin: 0;
+}
+
+/* ═══════════════ RIGHT — PHOTOS COL ═══════════════ */
+.dir-photos-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (min-width: 480px) { .dir-photos-col { gap: 1.5rem; } }
+@media (min-width: 900px) { .dir-photos-col { gap: 1.75rem; } }
+
+/* ═══════════════ DIRECTOR CARD ═══════════════ */
+.dir-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Photo wrapper */
+.dir-photo-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-lg, 26px);
+  overflow: hidden;
+  background: var(--blue-light, #e8f1fb);
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(15,31,53,0.08),
+    0 16px 48px rgba(0,90,170,0.13),
+    0 4px 12px rgba(0,0,0,0.07);
+  transition: transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94),
+              box-shadow 0.55s ease;
+}
+.dir-card:hover .dir-photo-wrap {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 0 1px rgba(0,90,170,0.18),
+    0 24px 64px rgba(0,90,170,0.18),
+    0 8px 20px rgba(0,0,0,0.09);
+}
+
+/* Blue-to-gold bottom accent bar on hover — matches stat-card::before */
+.dir-photo-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue, #005aaa), var(--accent, #f0a500));
+  border-radius: 0 0 var(--radius-lg, 26px) var(--radius-lg, 26px);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.dir-card:hover .dir-photo-wrap::after { opacity: 1; }
+
+/* Image */
+.dir-photo-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.dir-card:hover .dir-photo-wrap img { transform: scale(1.04); }
+
+/* Silhouette placeholder */
+.dir-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #ddeaf8 0%, #c5daef 100%);
+}
+.dir-placeholder svg {
+  width: 55%; height: 55%;
+  opacity: 0.55;
+}
+
+/* ═══════════════ NAME BELOW PHOTO ═══════════════ */
+.dir-card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 1rem;
+  gap: 0.3rem;
+}
+
+.dir-card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: 700;
+  color: var(--dark, #0f1f35);
+  letter-spacing: -0.018em;
+  line-height: 1.2;
+}
+
+.dir-card-role {
+  font-size: clamp(0.55rem, 1.3vw, 0.62rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue, #005aaa);
+}
+
+/* ═══════════════ REVEAL — identical to About.css ═══════════════ */
+.reveal         { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible  { opacity: 1; transform: translateY(0); }
+.reveal-left    { opacity: 0; transform: translateX(-30px); transition: opacity 0.85s ease, transform 0.85s ease; }
+.reveal-left.visible  { opacity: 1; transform: translateX(0); }
+.reveal-right   { opacity: 0; transform: translateX(30px); transition: opacity 0.85s ease, transform 0.85s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+.delay-100 { transition-delay: 0.10s; }
+.delay-200 { transition-delay: 0.20s; }
+.delay-300 { transition-delay: 0.30s; }
+.delay-350 { transition-delay: 0.35s; }
+.delay-400 { transition-delay: 0.40s; }
+.delay-500 { transition-delay: 0.50s; }
+.delay-600 { transition-delay: 0.60s; }
